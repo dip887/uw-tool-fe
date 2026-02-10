@@ -25,6 +25,7 @@ import {
   MessageSquare,
   Archive,
 } from 'lucide-react';
+import Sidebar, { SidebarItem } from '../../components/layout/Sidebar';
 import {
   Table,
   TableHead,
@@ -524,59 +525,14 @@ export default function HomePage() {
   return (
     <div className="flex min-h-[calc(100vh-64px)]">
       {/* Left Sidebar */}
-      <aside className="w-56 bg-white border-r border-slate-200 flex-shrink-0">
-        <div className="p-4">
-          <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
-            Menu
-          </h2>
-          <nav className="space-y-1">
-            <button
-              onClick={() => setActiveSection('upload')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeSection === 'upload'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
-            >
-              <Upload className="w-5 h-5" />
-              <span>Upload Documents</span>
-            </button>
-            <button
-              onClick={() => setActiveSection('worklist')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeSection === 'worklist'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
-            >
-              <List className="w-5 h-5" />
-              <span>Worklist</span>
-            </button>
-            <button
-              onClick={() => setActiveSection('quality')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeSection === 'quality'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
-            >
-              <PieChart className="w-5 h-5" />
-              <span>Quality Dashboard</span>
-            </button>
-            <button
-              onClick={() => setActiveSection('archived')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeSection === 'archived'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
-            >
-              <Archive className="w-5 h-5" />
-              <span>Archived Analysis</span>
-            </button>
-          </nav>
+      <Sidebar>
+        <div className="space-y-1">
+          <SidebarItem icon={Upload} label="Upload Documents" isActive={activeSection === 'upload'} onClick={() => setActiveSection('upload')} />
+          <SidebarItem icon={List} label="Worklist" isActive={activeSection === 'worklist'} onClick={() => setActiveSection('worklist')} />
+          <SidebarItem icon={PieChart} label="Quality Dashboard" isActive={activeSection === 'quality'} onClick={() => setActiveSection('quality')} />
+          <SidebarItem icon={Archive} label="Archived Analysis" isActive={activeSection === 'archived'} onClick={() => setActiveSection('archived')} />
         </div>
-      </aside>
+      </Sidebar>
 
       {/* Main Content */}
       <main className="flex-1 overflow-auto bg-slate-50">

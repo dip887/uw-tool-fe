@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { StatusBadge, LoanTypeBadge } from '@/legacy-app/components/common/Badge';
 import { formatCurrency } from '@/legacy-app/utils/formatters';
 import { getLoanById } from '@/legacy-app/data/mockData';
+import Sidebar, { SidebarItem } from '@/components/layout/Sidebar';
 import {
   LayoutDashboard,
   FileText,
@@ -127,62 +128,50 @@ export default function LoanDetailClient({ loanId, section }: LoanDetailClientPr
     <>
       <div className="flex min-h-[calc(100vh-64px)]">
         {/* Sidebar */}
-        <aside className="w-64 bg-white border-r border-slate-200 flex-shrink-0">
-          {/* Loan info header */}
-          <div className="p-4 border-b border-slate-200">
-            <Link
-              href="/worklist"
-              className="flex items-center text-sm text-slate-500 hover:text-slate-700 mb-3"
-            >
-              <ArrowLeft className="w-4 h-4 mr-1" />
-              Back to Worklist
-            </Link>
-            <h2 className="font-semibold text-slate-900 truncate">{loan.applicationNumber}</h2>
-            <p className="text-sm text-slate-600 truncate mt-1">{loan.companyName}</p>
-            <p className="text-xs text-slate-500 truncate">{loan.borrowerName} (Promoter)</p>
-            <div className="flex flex-wrap gap-1.5 mt-3">
-              <StatusBadge status={loan.status} size="sm" />
-              <LoanTypeBadge type={loan.loanType} size="sm" />
+        <Sidebar
+          header={
+            <div className="p-4">
+              <Link
+                href="/worklist"
+                className="flex items-center text-sm text-slate-500 hover:text-slate-700 mb-3"
+              >
+                <ArrowLeft className="w-4 h-4 mr-1" />
+                Back to Worklist
+              </Link>
+              <h2 className="font-semibold text-slate-900 truncate">{loan.applicationNumber}</h2>
+              <p className="text-sm text-slate-600 truncate mt-1">{loan.companyName}</p>
+              <p className="text-xs text-slate-500 truncate">{loan.borrowerName} (Promoter)</p>
+              <div className="flex flex-wrap gap-1.5 mt-3">
+                <StatusBadge status={loan.status} size="sm" />
+                <LoanTypeBadge type={loan.loanType} size="sm" />
+              </div>
+              <div className="mt-3 pt-3 border-t border-slate-100">
+                <p className="text-xs text-slate-500">Applied Amount</p>
+                <p className="text-lg font-semibold text-slate-900">
+                  {formatCurrency(loan.appliedLoanAmount)}
+                </p>
+              </div>
+              <div className="mt-2">
+                <p className="text-xs text-slate-500">Industry</p>
+                <p className="text-sm font-medium text-slate-700">{loan.industry}</p>
+              </div>
+              <div className="mt-2">
+                <p className="text-xs text-slate-500">Vintage</p>
+                <p className="text-sm font-medium text-slate-700">{loan.vintage}</p>
+              </div>
             </div>
-            <div className="mt-3 pt-3 border-t border-slate-100">
-              <p className="text-xs text-slate-500">Applied Amount</p>
-              <p className="text-lg font-semibold text-slate-900">
-                {formatCurrency(loan.appliedLoanAmount)}
-              </p>
-            </div>
-            <div className="mt-2">
-              <p className="text-xs text-slate-500">Industry</p>
-              <p className="text-sm font-medium text-slate-700">{loan.industry}</p>
-            </div>
-            <div className="mt-2">
-              <p className="text-xs text-slate-500">Vintage</p>
-              <p className="text-sm font-medium text-slate-700">{loan.vintage}</p>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <nav className="p-2">
-            {sidebarItems.map((item) => {
-              const Icon = item.icon;
-              const href = `/loan/${loanId}/${item.id}`;
-              const isActive = section === item.id;
-              return (
-                <Link
-                  key={item.id}
-                  href={href}
-                  className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </aside>
+          }
+        >
+          {sidebarItems.map((item) => (
+            <SidebarItem
+              key={item.id}
+              icon={item.icon}
+              label={item.label}
+              href={`/loan/${loanId}/${item.id}`}
+              isActive={section === item.id}
+            />
+          ))}
+        </Sidebar>
 
         {/* Main content */}
         <main className="flex-1 overflow-auto bg-slate-50">
